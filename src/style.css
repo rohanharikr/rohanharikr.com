@@ -145,18 +145,6 @@ button {
     white-space: nowrap;
 }
 
-.intro {
-    padding-top: 2.5rem;
-}
-
-.intro p {
-    text-wrap: pretty;
-}
-
-.intro p + p {
-    padding-top: .75rem;
-}
-
 /* Groups: label in a narrow column, rows beside it */
 .groups {
     padding-top: 2.5rem;
@@ -202,8 +190,7 @@ button {
 }
 
 .line > a,
-.line > .plain,
-button.line > span:first-child {
+.line > .plain {
     display: inline-block;
     padding: .1875rem .375rem;
     border-radius: 3px;
@@ -232,48 +219,13 @@ button.line > span:first-child {
 
 @media (hover: hover) {
 
-    button.line:hover :is(.comma, .note, .when),
     .line:has(> a:hover) :is(.comma, .note, .when) {
         color: var(--ink);
     }
 }
 
-button.line[aria-expanded="true"] :is(.comma, .note, .when) {
+.line > a[data-shown] :is(.comma, .note) {
     color: var(--ink);
-}
-
-/* Open/close mark: a plus that turns into a minus */
-.plus {
-    position: relative;
-    width: 1.375rem;
-    height: var(--lead);
-}
-
-.plus::before,
-.plus::after {
-    content: "";
-    position: absolute;
-    top: calc(50% + .09rem);
-    left: .375rem;
-    width: .5625rem;
-    height: 1px;
-    background: currentColor;
-    transition: transform .3s var(--soft);
-}
-
-.plus::after {
-    transform: rotate(90deg);
-}
-
-[aria-expanded="true"] .plus::after {
-    transform: rotate(0);
-}
-
-/* What the job was, under its row */
-.blurb {
-    padding: .25rem .375rem .375rem;
-    color: var(--dim);
-    text-wrap: pretty;
 }
 
 /* Things made at a job hang off it with a little elbow */
@@ -298,148 +250,58 @@ button.line[aria-expanded="true"] :is(.comma, .note, .when) {
     transition: border-color .14s ease;
 }
 
-.made > li:has(> .line:hover)::before,
-.made > li:has(> .line[aria-expanded="true"])::before {
+.made > li:has(> .line > a:hover)::before {
     border-color: var(--ink);
 }
 
-/* Drawer: grid rows from 0fr to 1fr, so the height animates without measuring */
-.drawer {
+/* Peek: a screenshot beside the column while a row is hovered. Only where
+   there's room for it and a pointer to hover with; elsewhere rows are links. */
+.groups {
+    position: relative;
+}
+
+.peek {
+    display: none;
+}
+
+@media (min-width: 1100px) and (hover: hover) {
+    .peek {
+        --side: min(25rem, calc((100vw - 36.375rem) / 2 - 5rem));
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(100% + 3rem);
+        width: var(--side);
+        pointer-events: none;
+    }
+}
+
+.stage {
+    position: sticky;
+    top: 2.5rem;
     display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    transition: grid-template-rows .42s cubic-bezier(.3, 0, .1, 1), visibility 0s .42s;
-}
-
-.drawer > div {
-    min-height: 0;
-    overflow: hidden;
-    padding: 0 .375rem;
-}
-
-.drawer[data-open] {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition: grid-template-rows .62s cubic-bezier(.22, 1, .36, 1), visibility 0s;
-}
-
-.drawer > div > * {
-    opacity: 0;
-    transform: translateY(-.25rem);
-    transition: opacity .14s ease, transform .14s ease;
-}
-
-.drawer[data-open] > div > * {
-    opacity: 1;
-    transform: none;
-    transition:
-        opacity .5s ease calc(.1s + var(--n, 0) * 50ms),
-        transform .5s var(--soft) calc(.1s + var(--n, 0) * 50ms);
-}
-
-.drawer p {
-    padding-top: .5rem;
-    text-wrap: pretty;
-}
-
-/* Screenshots: a quiet frame with a hairline drawn over the image's edge */
-.drawer figure {
-    position: relative;
-    margin-top: .625rem;
+    place-items: center;
+    height: var(--side);
     border-radius: 6px;
-    overflow: hidden;
     background: var(--frame);
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity .1s ease;
+}
+
+.peek[data-on] .stage {
+    opacity: 1;
+}
+
+.stage img {
+    grid-area: 1 / 1;
+    display: block;
+    width: calc(100% - 3rem);
     aspect-ratio: 16 / 9;
-}
-
-.drawer figure::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px var(--rule);
-    pointer-events: none;
-}
-
-.drawer img {
-    display: block;
-    width: 100%;
-    height: 100%;
     object-fit: cover;
-}
-
-/* Video posters get a play mark */
-.play {
-    position: relative;
-    display: block;
-    height: 100%;
-}
-
-.play::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1;
-    width: 3rem;
-    height: 3rem;
-    margin: -1.5rem 0 0 -1.5rem;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8.5 5.5v13l10.5-6.5z'/%3E%3C/svg%3E") center / 1.25rem no-repeat;
-    backdrop-filter: blur(6px);
-    transition: transform .2s var(--soft);
-}
-
-.play:hover::before {
-    transform: scale(1.08);
-}
-
-.links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1rem;
-    padding: .5rem 0 .75rem;
-}
-
-.links a {
-    color: var(--dim);
-    transition: color .14s ease;
-}
-
-.links a:hover {
-    color: var(--ink);
-}
-
-/* Footer */
-.foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    color: var(--dim);
-}
-
-.foot a {
-    transition: color .14s ease;
-}
-
-.foot a:hover {
-    color: var(--ink);
-}
-
-.yoda {
-    display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    vertical-align: -.2rem;
-    margin-left: .125rem;
-    transition: transform .6s var(--soft);
-}
-
-.foot span:hover .yoda {
-    transform: rotate(360deg);
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px var(--rule), 0 .5rem 1.5rem rgba(0, 0, 0, .06);
 }
 
 /* Entry: each block fades in a beat after the one before */

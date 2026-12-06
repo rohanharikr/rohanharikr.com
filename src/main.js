@@ -17,22 +17,41 @@ tick();
 // Entry order, top to bottom
 document.querySelectorAll('[data-in]').forEach((el, i) => el.style.setProperty('--i', i));
 
-// Drawers: a row button opens the drawer that follows it
-let uid = 0;
-for (const btn of document.querySelectorAll('button.line')) {
-    const drawer = btn.nextElementSibling;
-    if (!drawer?.classList.contains('drawer')) continue;
+// Peek: hovering a row with data-shows puts its screenshot beside the column.
+// A bare name is a Work screenshot with a -dark twin; a filename is used as is.
+const groups = document.querySelector('.groups');
+const peek = document.createElement('div');
+peek.className = 'peek';
+peek.innerHTML = '<div class="stage"><img alt="" /></div>';
+groups.append(peek);
+const shot = peek.querySelector('img');
+const dark = matchMedia('(prefers-color-scheme: dark)');
 
-    drawer.id ||= `drawer-${uid++}`;
-    btn.setAttribute('aria-controls', drawer.id);
-    btn.setAttribute('aria-expanded', 'false');
+function srcFor(name) {
+    if (name.includes('.')) return `/${name}`;
+    return dark.matches ? `/${name}-dark.png` : `/${name}.png`;
+}
 
-    // stagger the drawer's contents as it opens
-    [...drawer.firstElementChild.children].forEach((el, n) => el.style.setProperty('--n', n));
+let shown = null;
+function show(a) {
+    shown?.removeAttribute('data-shown');
+    shown = a;
+    if (!a) {
+        peek.removeAttribute('data-on');
+        return;
+    }
+    a.setAttribute('data-shown', '');
+    shot.src = srcFor(a.dataset.shows);
+    peek.setAttribute('data-on', '');
+}
 
-    btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(open));
-        drawer.toggleAttribute('data-open', open);
-    });
+for (const a of document.querySelectorAll('a[data-shows]')) {
+    a.addEventListener('pointerenter', () => show(a));
+    a.addEventListener('focus', () => show(a));
+    a.addEventListener('blur', () => show(null));
+}
+// stays up while moving between rows, goes when the pointer leaves the lists
+groups.addEventListener('pointerleave', () => show(null));
+for (const a of document.querySelectorAll('.line > a:not([data-shows])')) {
+    a.addEventListener('pointerenter', () => show(null));
 }

@@ -53,22 +53,10 @@
             <span class="clock" title="Local time in Lisbon">Lisbon <time id="clock"></time></span>
         </header>
 
-        <section class="intro" data-in>
-            <p>
-                Design and frontend engineering. I've spent over five years designing and building critical identity
-                systems from scratch.
-            </p>
-            <p class="dim">
-                It's made me obsessive about product and design, and happier being talked out of a bad idea than
-                defending a good one. I put in the hours, and I stay for the long haul. From Kerala, India; living
-                in Lisbon, Portugal.
-            </p>
-        </section>
-
         <main class="groups">
             <!--
-                A row is "Name, note ... when". Rows with something to show are
-                buttons that open a drawer underneath; the rest are plain links.
+                A row is "Name, note ... when". data-shows names a screenshot
+                that previews beside the column on hover, on wide screens.
             -->
             <section data-in>
                 <h2>Work</h2>
@@ -76,202 +64,46 @@
                     <li>
                         <div class="line">
                             <a href="https://www.hello.coop/" target="_blank" rel="noopener noreferrer"><span
-                                    class="name">Hellō</span><span class="comma">, </span><span
-                                    class="note">Founding Engineer</span></a>
+                                    class="name">Hellō</span><span class="comma">, </span><span class="note">Founding
+                                    Engineer</span></a>
                             <span class="when">2021 – Present</span>
                         </div>
-                        <p class="blurb">
-                            An identity interchange: one OpenID Connect integration that abstracts every provider
-                            behind it. I joined at the start and built the design and the entire frontend from
-                            scratch, alongside Dick Hardt, author of the OAuth 2.0 spec.
-                        </p>
                         <ul class="made">
                             <li>
-                                <button class="line" type="button">
-                                    <span><span class="name">Wallet</span><span class="comma">, </span><span
-                                            class="note">profile, consent and invites</span></span>
-                                    <span class="when plus" aria-hidden="true"></span>
-                                </button>
-                                <div class="drawer">
-                                    <div>
-                                        <p>Where someone sees every account they've connected, the claims that make
-                                            up their identity, and which applications have been given what.</p>
-                                        <figure><picture><source srcset="profile-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="profile.png"
-                                                    alt="Wallet profile page" loading="lazy" /></picture></figure>
-                                        <p>The consent page: exactly what is being asked for, and the answer is
-                                            theirs.</p>
-                                        <figure><picture><source srcset="authorize-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="authorize.png"
-                                                    alt="Authorization page" loading="lazy" /></picture></figure>
-                                        <p>Bringing other developers, testers and admins in to help manage yours.</p>
-                                        <figure><picture><source srcset="invite-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="invite.png"
-                                                    alt="Invite page" loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://wallet.hello.coop" target="_blank"
-                                                rel="noopener noreferrer">wallet.hello.coop ↗</a></nav>
-                                    </div>
-                                </div>
+                                <div class="line"><a href="https://wallet.hello.coop" target="_blank"
+                                        rel="noopener noreferrer" data-shows="profile"><span
+                                            class="name">Wallet</span><span class="comma">, </span><span
+                                            class="note">an identity you carry between apps</span></a></div>
                             </li>
                             <li>
-                                <button class="line" type="button">
-                                    <span><span class="name">Developer Console</span><span class="comma">, </span><span
-                                            class="note">configuration in a couple of clicks</span></span>
-                                    <span class="when plus" aria-hidden="true"></span>
-                                </button>
-                                <div class="drawer">
-                                    <div>
-                                        <p>Keyboard friendly and accessible throughout.</p>
-                                        <figure><picture><source srcset="console-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="console.png"
-                                                    alt="Developer console dashboard" loading="lazy" /></picture>
-                                        </figure>
-                                        <nav class="links"><a href="https://console.hello.coop" target="_blank"
-                                                rel="noopener noreferrer">console.hello.coop ↗</a></nav>
-                                    </div>
-                                </div>
+                                <div class="line"><a href="https://console.hello.coop" target="_blank"
+                                        rel="noopener noreferrer" data-shows="console"><span class="name">Developer
+                                            Console</span><span class="comma">, </span><span class="note">setup in a
+                                            couple of clicks</span></a></div>
                             </li>
                             <li>
-                                <button class="line" type="button">
-                                    <span><span class="name">GitHub Offboarding</span><span class="comma">, </span><span
-                                            class="note">gone from the org when they leave</span></span>
-                                    <span class="when plus" aria-hidden="true"></span>
-                                </button>
-                                <div class="drawer">
-                                    <div>
-                                        <p>Removes people from your GitHub org the moment they leave the employee
-                                            directory.</p>
-                                        <figure><picture><source srcset="offboarding-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img
-                                                    src="offboarding.png" alt="GitHub offboarding setup page"
-                                                    loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://lifecycle.hello.coop/github"
-                                                target="_blank" rel="noopener noreferrer">lifecycle.hello.coop ↗</a>
-                                        </nav>
-                                    </div>
-                                </div>
+                                <div class="line"><a href="https://lifecycle.hello.coop/github" target="_blank"
+                                        rel="noopener noreferrer" data-shows="offboarding"><span class="name">GitHub
+                                            Offboarding</span><span class="comma">, </span><span class="note">access
+                                            that ends when the job does</span></a></div>
                             </li>
                             <li>
-                                <button class="line" type="button">
-                                    <span><span class="name">Demos</span><span class="comma">, </span><span
-                                            class="note">Greenfield, B2B SaaS and Next.js</span></span>
-                                    <span class="when plus" aria-hidden="true"></span>
-                                </button>
-                                <div class="drawer">
-                                    <div>
-                                        <p>Hellō login for personal accounts.</p>
-                                        <figure><picture><source srcset="greenfielddemo-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img
-                                                    src="greenfielddemo.png" alt="Greenfield demo login page"
-                                                    loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://www.greenfielddemo.com/" target="_blank"
-                                                rel="noopener noreferrer">greenfielddemo.com ↗</a><a
-                                                href="https://github.com/hellocoop/greenfielddemo" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                        <p>The same for a company, with employees on their work email address.</p>
-                                        <figure><picture><source srcset="b2bsaasdemo-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="b2bsaasdemo.png"
-                                                    alt="B2B SaaS demo dashboard" loading="lazy" /></picture>
-                                        </figure>
-                                        <nav class="links"><a href="https://www.b2bsaasdemo.com/" target="_blank"
-                                                rel="noopener noreferrer">b2bsaasdemo.com ↗</a><a
-                                                href="https://github.com/hellocoop/b2bsaasdemo" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                        <p>The same login wired into a Next.js app with the SDK, for developers to
-                                            start from.</p>
-                                        <figure><picture><source srcset="nextjs-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="nextjs.png"
-                                                    alt="Hellō Next.js sample login page" loading="lazy" /></picture>
-                                        </figure>
-                                        <nav class="links"><a href="https://hello-nextjs-sample.vercel.app"
-                                                target="_blank" rel="noopener noreferrer">Live ↗</a><a
-                                                href="https://github.com/hellocoop/hello-nextjs-sample" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                    </div>
-                                </div>
+                                <div class="line"><a href="https://www.playground.hello.dev/" target="_blank"
+                                        rel="noopener noreferrer" data-shows="oauth"><span
+                                            class="name">Playground</span><span class="comma">, </span><span
+                                            class="note">OAuth, one step at a time</span></a></div>
                             </li>
                             <li>
-                                <button class="line" type="button">
-                                    <span><span class="name">Playground</span><span class="comma">, </span><span
-                                            class="note">OAuth and AAuth, step by step</span></span>
-                                    <span class="when plus" aria-hidden="true"></span>
-                                </button>
-                                <div class="drawer">
-                                    <div>
-                                        <p>Run the OAuth flow by hand and watch what comes back at each step.</p>
-                                        <figure><picture><source srcset="oauth-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="oauth.png"
-                                                    alt="OAuth playground" loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://www.playground.hello.dev/"
-                                                target="_blank" rel="noopener noreferrer">playground.hello.dev ↗</a><a
-                                                href="https://github.com/hellocoop/playground" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                        <p>The same for AAuth, the flow built for agents rather than people.</p>
-                                        <figure><picture><source srcset="aauth-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="aauth.png"
-                                                    alt="AAuth web agent demo" loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://www.playground.aauth.dev/"
-                                                target="_blank" rel="noopener noreferrer">playground.aauth.dev ↗</a><a
-                                                href="https://github.com/aauth-dev/web-agent-demo" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                    </div>
-                                </div>
+                                <div class="line"><a href="https://www.greenfielddemo.com/" target="_blank"
+                                        rel="noopener noreferrer" data-shows="greenfielddemo"><span
+                                            class="name">Demos</span><span class="comma">, </span><span
+                                            class="note">Hellō login, ready to copy</span></a></div>
                             </li>
                             <li>
-                                <button class="line" type="button">
-                                    <span><span class="name">Documentation</span><span class="comma">, </span><span
-                                            class="note">hello.coop, hello.dev, aauth.dev and the blog</span></span>
-                                    <span class="when plus" aria-hidden="true"></span>
-                                </button>
-                                <div class="drawer">
-                                    <div>
-                                        <p>What Hellō is, who runs it, and why it is a co-op.</p>
-                                        <figure><picture><source srcset="hello-coop-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="hello-coop.png"
-                                                    alt="hello.coop home page" loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://www.hello.coop/" target="_blank"
-                                                rel="noopener noreferrer">hello.coop ↗</a><a
-                                                href="https://github.com/hellocoop/www.hello.coop" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                        <p>Everything needed to put Hellō into an application.</p>
-                                        <figure><picture><source srcset="hello-dev-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="hello-dev.png"
-                                                    alt="hello.dev documentation" loading="lazy" /></picture>
-                                        </figure>
-                                        <nav class="links"><a href="https://www.hello.dev/" target="_blank"
-                                                rel="noopener noreferrer">hello.dev ↗</a><a
-                                                href="https://github.com/hellocoop/www.hello.dev" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                        <figure><picture><source srcset="aauth-dev-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="aauth-dev.png"
-                                                    alt="aauth.dev home page" loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://www.aauth.dev/" target="_blank"
-                                                rel="noopener noreferrer">aauth.dev ↗</a><a
-                                                href="https://github.com/aauth-dev/www" target="_blank"
-                                                rel="noopener noreferrer">GitHub ↗</a></nav>
-                                        <figure><picture><source srcset="blog-dark.png"
-                                                    media="(prefers-color-scheme: dark)" /><img src="blog.png"
-                                                    alt="Hellō blog home page" loading="lazy" /></picture></figure>
-                                        <nav class="links"><a href="https://blog.hello.coop/" target="_blank"
-                                                rel="noopener noreferrer">blog.hello.coop ↗</a></nav>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="line">
-                                    <a href="https://blog.hello.coop/posts/hello-mastodon-builder" target="_blank"
-                                        rel="noopener noreferrer"><span class="name">Mastodon Builder</span><span
-                                            class="comma">, </span><span class="note">carried followers across, now
-                                            retired</span></a>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="line">
-                                    <a href="https://www.npmjs.com/~rohanharikr" target="_blank"
-                                        rel="noopener noreferrer"><span class="name">Libraries and CLI</span><span
-                                            class="comma">, </span><span class="note">wiring Hellō into apps, on
-                                            npm</span></a>
-                                </div>
+                                <div class="line"><a href="https://www.hello.dev/" target="_blank"
+                                        rel="noopener noreferrer" data-shows="hello-dev"><span
+                                            class="name">Docs</span><span class="comma">, </span><span
+                                            class="note">hello.dev and hello.coop</span></a></div>
                             </li>
                         </ul>
                     </li>
@@ -279,14 +111,14 @@
                         <div class="line">
                             <a href="https://kaarvadesign.vercel.app/" target="_blank" rel="noopener noreferrer"><span
                                     class="name">Kaarva</span><span class="comma">, </span><span class="note">Product
-                                    Designer and UI Engineer</span></a>
+                                    Designer</span></a>
                             <span class="when">2019 – 2021</span>
                         </div>
                     </li>
                     <li>
                         <div class="line">
                             <span class="plain"><span class="name">Freelance</span><span class="comma">, </span><span
-                                    class="note">Multimedia Artist, Top Rated on Upwork, Toptal</span></span>
+                                    class="note">Multimedia Artist</span></span>
                             <span class="when">2015 – 2019</span>
                         </div>
                     </li>
@@ -297,85 +129,33 @@
                 <h2>Projects</h2>
                 <ul>
                     <li>
-                        <button class="line" type="button">
-                            <span><span class="name">a day in my life</span><span class="comma">, </span><span
-                                    class="note">#1 in Health &amp; Fitness on the App Store</span></span>
-                            <span class="when plus" aria-hidden="true"></span>
-                        </button>
-                        <div class="drawer">
-                            <div>
-                                <p>Mood tracking and stats. #1 Top Selling in the Health &amp; Fitness category on the
-                                    Apple App Store.</p>
-                                <figure><a class="play" href="https://www.youtube.com/watch?v=BJfVR5sAyzs"
-                                        target="_blank" rel="noopener noreferrer"
-                                        aria-label="Watch a day in my life on YouTube"><img
-                                            src="a-day-in-my-life.jpg" alt="a day in my life" loading="lazy" /></a>
-                                </figure>
-                                <nav class="links"><a href="https://www.producthunt.com/products/a-day-in-my-life"
-                                        target="_blank" rel="noopener noreferrer">Product Hunt ↗</a></nav>
-                            </div>
-                        </div>
+                        <div class="line"><a href="https://www.youtube.com/watch?v=BJfVR5sAyzs" target="_blank"
+                                rel="noopener noreferrer" data-shows="a-day-in-my-life.jpg"><span class="name">a day in
+                                    my life</span><span class="comma">, </span><span class="note">a mood tracker, #1 in
+                                    Health &amp; Fitness</span></a></div>
                     </li>
                     <li>
-                        <button class="line" type="button">
-                            <span><span class="name">iToy</span><span class="comma">, </span><span class="note">a
-                                    native image processor for Unity</span></span>
-                            <span class="when plus" aria-hidden="true"></span>
-                        </button>
-                        <div class="drawer">
-                            <div>
-                                <figure><a class="play" href="https://www.youtube.com/watch?v=cQH5kt5HwDM"
-                                        target="_blank" rel="noopener noreferrer"
-                                        aria-label="Watch iToy on YouTube"><img src="i-toy.jpg" alt="iToy"
-                                            loading="lazy" /></a></figure>
-                                <nav class="links"><a href="https://www.producthunt.com/products/itoy" target="_blank"
-                                        rel="noopener noreferrer">Product Hunt ↗</a><a
-                                        href="https://github.com/rohanharikr/IToy" target="_blank"
-                                        rel="noopener noreferrer">GitHub ↗</a></nav>
-                            </div>
-                        </div>
+                        <div class="line"><a href="https://github.com/rohanharikr/IToy" target="_blank"
+                                rel="noopener noreferrer" data-shows="i-toy.jpg"><span class="name">iToy</span><span
+                                    class="comma">, </span><span class="note">a native image processor for
+                                    Unity</span></a></div>
                     </li>
                     <li>
-                        <button class="line" type="button">
-                            <span><span class="name">savegame</span><span class="comma">, </span><span class="note">a
-                                    desktop app to keep track of your games</span></span>
-                            <span class="when plus" aria-hidden="true"></span>
-                        </button>
-                        <div class="drawer">
-                            <div>
-                                <figure><a class="play" href="https://www.youtube.com/watch?v=dYCbexStNeQ"
-                                        target="_blank" rel="noopener noreferrer"
-                                        aria-label="Watch savegame on YouTube"><img src="save-game.jpg"
-                                            alt="savegame" loading="lazy" /></a></figure>
-                                <nav class="links"><a href="https://github.com/rohanharikr/savegame" target="_blank"
-                                        rel="noopener noreferrer">GitHub ↗</a></nav>
-                            </div>
-                        </div>
+                        <div class="line"><a href="https://github.com/rohanharikr/savegame" target="_blank"
+                                rel="noopener noreferrer" data-shows="save-game.jpg"><span
+                                    class="name">savegame</span><span class="comma">, </span><span class="note">a
+                                    desktop app to track your games</span></a></div>
                     </li>
                     <li>
-                        <button class="line" type="button">
-                            <span><span class="name">keychat.online</span><span class="comma">, </span><span
-                                    class="note">private chat, no sign-up</span></span>
-                            <span class="when plus" aria-hidden="true"></span>
-                        </button>
-                        <div class="drawer">
-                            <div>
-                                <p>Start a free, secure and private chat with anyone without logging in or signing
-                                    up.</p>
-                                <figure><img src="keychat.png" alt="keychat.online" loading="lazy" /></figure>
-                                <nav class="links"><a href="https://www.producthunt.com/products/keychat"
-                                        target="_blank" rel="noopener noreferrer">Product Hunt ↗</a><a
-                                        href="https://github.com/rohanharikr/keychat.online" target="_blank"
-                                        rel="noopener noreferrer">GitHub ↗</a></nav>
-                            </div>
-                        </div>
+                        <div class="line"><a href="https://github.com/rohanharikr/keychat.online" target="_blank"
+                                rel="noopener noreferrer" data-shows="keychat.png"><span
+                                    class="name">keychat.online</span><span class="comma">, </span><span
+                                    class="note">private chat, no sign-up</span></a></div>
                     </li>
                     <li>
-                        <div class="line">
-                            <a href="https://github.com/rohanharikr/pangolier" target="_blank"
+                        <div class="line"><a href="https://github.com/rohanharikr/pangolier" target="_blank"
                                 rel="noopener noreferrer"><span class="name">Pangolier</span><span
-                                    class="comma">, </span><span class="note">declarative web UI tests in
-                                    YAML</span></a>
+                                    class="comma">, </span><span class="note">web UI tests written in YAML</span></a>
                         </div>
                     </li>
                 </ul>
@@ -387,14 +167,14 @@
                     <li>
                         <div class="line">
                             <span class="plain"><span class="name">Manipal University</span><span
-                                    class="comma">, </span><span class="note">BSc Design and Animation</span></span>
+                                    class="comma">, </span><span class="note">Design and Animation</span></span>
                             <span class="when">2017 – 2020</span>
                         </div>
                     </li>
                     <li>
                         <div class="line">
-                            <span class="plain"><span class="name">Loyola School</span><span class="comma">,
-                                </span><span class="note">Mathematics</span></span>
+                            <span class="plain"><span class="name">Loyola School</span><span
+                                    class="comma">, </span><span class="note">Mathematics</span></span>
                             <span class="when">2004 – 2017</span>
                         </div>
                     </li>
@@ -405,6 +185,16 @@
                 <h2>Elsewhere</h2>
                 <ul>
                     <li>
+                        <div class="line"><a href="https://github.com/rohanharikr" target="_blank"
+                                rel="noopener noreferrer"><span class="name">GitHub</span><span
+                                    class="comma">, </span><span class="note">@rohanharikr</span></a></div>
+                    </li>
+                    <li>
+                        <div class="line"><a href="https://linkedin.com/in/rohanharikr" target="_blank"
+                                rel="noopener noreferrer"><span class="name">LinkedIn</span><span
+                                    class="comma">, </span><span class="note">@rohanharikr</span></a></div>
+                    </li>
+                    <li>
                         <div class="line"><a href="/resume.pdf" target="_blank"><span class="name">Resume</span><span
                                     class="comma">, </span><span class="note">PDF</span></a></div>
                     </li>
@@ -413,35 +203,9 @@
                                     class="name">Email</span><span class="comma">, </span><span
                                     class="note">rohanharikumar80@gmail.com</span></a></div>
                     </li>
-                    <li>
-                        <div class="line"><a href="https://linkedin.com/in/rohanharikr" target="_blank"
-                                rel="noopener noreferrer"><span class="name">LinkedIn</span><span
-                                    class="comma">, </span><span class="note">rohanharikr</span></a></div>
-                    </li>
-                    <li>
-                        <div class="line"><a href="https://github.com/rohanharikr" target="_blank"
-                                rel="noopener noreferrer"><span class="name">GitHub</span><span
-                                    class="comma">, </span><span class="note">rohanharikr</span></a></div>
-                    </li>
-                    <li>
-                        <div class="line"><a href="https://www.npmjs.com/~rohanharikr" target="_blank"
-                                rel="noopener noreferrer"><span class="name">npm</span><span
-                                    class="comma">, </span><span class="note">~rohanharikr</span></a></div>
-                    </li>
-                    <li>
-                        <div class="line"><a href="https://www.producthunt.com/@rohanharikr" target="_blank"
-                                rel="noopener noreferrer"><span class="name">Product Hunt</span><span
-                                    class="comma">, </span><span class="note">@rohanharikr</span></a></div>
-                    </li>
                 </ul>
             </section>
         </main>
-
-        <footer class="foot" data-in>
-            <span>Born 2000, Trivandrum <img class="yoda" src="yoda.png" alt="" /></span>
-            <a href="https://github.com/rohanharikr/rohanharikr.com/fork" target="_blank"
-                rel="noopener noreferrer">MIT, fork it ↗</a>
-        </footer>
     </div>
     <script src="./src/main.js" type="module"></script>
 </body>
