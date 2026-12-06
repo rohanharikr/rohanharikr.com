@@ -4,12 +4,13 @@
     --ink: #111;
     --dim: rgba(0, 0, 0, .42);
     --rule: rgba(0, 0, 0, .13);
+    --elbow: rgba(0, 0, 0, .28);
     --frame: #ecebe7;
     --focus: #1668ff;
 
     --size: .875rem;
     --lead: 1.25rem;
-    --weight: 460;
+    --weight: 420;
     --track: -.0056rem;
     --soft: cubic-bezier(.2, .6, .2, 1);
 
@@ -22,6 +23,7 @@
         --ink: #ededeb;
         --dim: rgba(255, 255, 255, .45);
         --rule: rgba(255, 255, 255, .14);
+        --elbow: rgba(255, 255, 255, .3);
         --frame: #1c1c1a;
         --focus: #5b95ff;
     }
@@ -41,8 +43,7 @@ html {
 
 body {
     margin: 0;
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-optical-sizing: auto;
+    font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: var(--size);
     line-height: var(--lead);
     font-weight: var(--weight);
@@ -235,7 +236,7 @@ button {
     left: calc(-.625rem + 1px);
     width: .375rem;
     height: .625rem;
-    border: solid var(--rule);
+    border: solid var(--elbow);
     border-width: 0 0 1px 1px;
     transition: border-color .14s ease;
 }
