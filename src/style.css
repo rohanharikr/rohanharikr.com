@@ -189,13 +189,6 @@ button {
     width: 100%;
 }
 
-.line > a,
-.line > .plain {
-    display: inline-block;
-    padding: .1875rem .375rem;
-    border-radius: 3px;
-}
-
 /* The whole row is the hit area, not just the words */
 .line > a::after {
     content: "";
@@ -224,9 +217,6 @@ button {
     }
 }
 
-.line > a[data-shown] :is(.comma, .note) {
-    color: var(--ink);
-}
 
 /* Things made at a job hang off it with a little elbow */
 .groups ul.made {
@@ -254,54 +244,175 @@ button {
     border-color: var(--ink);
 }
 
-/* Peek: a screenshot beside the column while a row is hovered. Only where
-   there's room for it and a pointer to hover with; elsewhere rows are links. */
-.groups {
-    position: relative;
+/* Rows that open: a plus appears on hover and stays while open */
+button.line {
+    cursor: pointer;
 }
 
-.peek {
-    display: none;
+.line > a,
+.line > .plain,
+button.line > span:first-child {
+    display: inline-block;
+    padding: .1875rem .375rem;
+    border-radius: 3px;
 }
 
-@media (min-width: 1100px) and (hover: hover) {
-    .peek {
-        --side: min(25rem, calc((100vw - 36.375rem) / 2 - 5rem));
-        display: block;
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: calc(100% + 3rem);
-        width: var(--side);
-        pointer-events: none;
+@media (hover: hover) {
+    button.line:hover :is(.comma, .note) {
+        color: var(--ink);
     }
 }
 
-.stage {
-    position: sticky;
-    top: 2.5rem;
-    display: grid;
-    place-items: center;
-    height: var(--side);
-    border-radius: 6px;
-    background: var(--frame);
-    overflow: hidden;
-    opacity: 0;
-    transition: opacity .1s ease;
+button.line[aria-expanded="true"] :is(.comma, .note) {
+    color: var(--ink);
 }
 
-.peek[data-on] .stage {
+.made > li:has(> button.line:hover)::before,
+.made > li:has(> button.line[aria-expanded="true"])::before {
+    border-color: var(--ink);
+}
+
+.plus {
+    position: relative;
+    flex: none;
+    width: 1.375rem;
+    height: var(--lead);
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity .14s ease;
+}
+
+button.line:hover .plus,
+button.line:focus-visible .plus,
+button.line[aria-expanded="true"] .plus {
     opacity: 1;
 }
 
-.stage img {
-    grid-area: 1 / 1;
-    display: block;
-    width: calc(100% - 3rem);
+.plus::before,
+.plus::after {
+    content: "";
+    position: absolute;
+    top: calc(50% + .09rem);
+    left: .375rem;
+    width: .5625rem;
+    height: 1px;
+    background: currentColor;
+    transition: transform .3s var(--soft);
+}
+
+.plus::after {
+    transform: rotate(90deg);
+}
+
+[aria-expanded="true"] .plus::after {
+    transform: rotate(0);
+}
+
+/* Drawer: grid rows from 0fr to 1fr, so the height animates without measuring */
+.drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows .42s cubic-bezier(.3, 0, .1, 1), visibility 0s .42s;
+}
+
+.drawer > div {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 .375rem;
+}
+
+.drawer[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .62s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
+
+.drawer > div > * {
+    opacity: 0;
+    transform: translateY(-.25rem);
+    transition: opacity .14s ease, transform .14s ease;
+}
+
+.drawer[data-open] > div > * {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity .5s ease calc(.1s + var(--n, 0) * 50ms),
+        transform .5s var(--soft) calc(.1s + var(--n, 0) * 50ms);
+}
+
+.drawer p {
+    padding-top: .5rem;
+    text-wrap: pretty;
+}
+
+/* Screenshots: a quiet frame with a hairline drawn over the image's edge */
+.drawer figure {
+    position: relative;
+    margin-top: .625rem;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--frame);
     aspect-ratio: 16 / 9;
+}
+
+.drawer figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--rule);
+    pointer-events: none;
+}
+
+.drawer img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 4px;
-    box-shadow: 0 0 0 1px var(--rule), 0 .5rem 1.5rem rgba(0, 0, 0, .06);
+}
+
+/* Video posters get a play mark */
+.play {
+    position: relative;
+    display: block;
+    height: 100%;
+}
+
+.play::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 3rem;
+    height: 3rem;
+    margin: -1.5rem 0 0 -1.5rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8.5 5.5v13l10.5-6.5z'/%3E%3C/svg%3E") center / 1.25rem no-repeat;
+    backdrop-filter: blur(6px);
+    transition: transform .2s var(--soft);
+}
+
+.play:hover::before {
+    transform: scale(1.08);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    padding: .5rem 0 .75rem;
+}
+
+.links a {
+    color: var(--dim);
+    transition: color .14s ease;
+}
+
+.links a:hover {
+    color: var(--ink);
 }
 
 /* Entry: each block fades in a beat after the one before */
