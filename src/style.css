@@ -228,7 +228,7 @@ button {
 
 /* Inside a drawer the list lines up with the rows, not the drawer's padding */
 .drawer ul.made {
-    margin: 0 0 .25rem -.375rem;
+    margin: .75rem 0 0 -.375rem;
 }
 
 .made > li {
@@ -327,6 +327,14 @@ button.line[aria-expanded="true"] .plus {
     min-height: 0;
     overflow: hidden;
     padding: 0 .375rem;
+}
+
+/* Room under every drawer, however it ends, so the next row reads as its own.
+   A spacer rather than padding: padding would stop a closed drawer at 0fr. */
+.drawer > div::after {
+    content: "";
+    display: block;
+    height: 1.125rem;
 }
 
 .drawer[data-open] {
@@ -468,7 +476,7 @@ button.line[aria-expanded="true"] .plus {
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1rem;
-    padding: .5rem 0 .75rem;
+    padding-top: .5rem;
 }
 
 .links a {
