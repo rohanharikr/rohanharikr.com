@@ -475,20 +475,6 @@ button.line[aria-expanded="true"] .plus {
     color: var(--ink);
 }
 
-/* Yoda winds up on hover */
-.yoda {
-    display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    vertical-align: -.2rem;
-    margin-left: .25rem;
-    transition: transform .6s var(--soft);
-}
-
-.born:hover .yoda {
-    transform: rotate(360deg);
-}
-
 /* Entry: each block fades in a beat after the one before */
 @keyframes in {
     from {
