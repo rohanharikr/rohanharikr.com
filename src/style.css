@@ -377,11 +377,6 @@ button.line[aria-expanded="true"] .plus {
     text-decoration: none;
 }
 
-/* Where and with whom, above the description */
-.drawer .meta {
-    color: var(--dim);
-}
-
 /* A drawer holding several things names each one */
 .drawer h3 {
     padding-top: 1.25rem;
