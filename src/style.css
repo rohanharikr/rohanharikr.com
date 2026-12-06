@@ -374,6 +374,30 @@ button.line[aria-expanded="true"] .plus {
     object-fit: cover;
 }
 
+/* Screenshots open full size; on hover the frame firms up and the shot leans in */
+.shot {
+    display: block;
+    height: 100%;
+    cursor: zoom-in;
+}
+
+.shot img {
+    transition: transform .4s var(--soft);
+}
+
+.shot:hover img {
+    transform: scale(1.015);
+}
+
+.drawer figure:has(.shot:hover)::after {
+    box-shadow: inset 0 0 0 1px var(--elbow);
+}
+
+.drawer figure::after {
+    z-index: 1;
+    transition: box-shadow .14s ease;
+}
+
 /* Video posters get a play mark */
 .play {
     position: relative;

@@ -36,3 +36,22 @@ for (const btn of document.querySelectorAll('button.line')) {
         drawer.toggleAttribute('data-open', open);
     });
 }
+
+// Screenshots open full size in a new tab. Wrapped here rather than in the
+// markup so every figure gets it; the href follows whichever source the
+// <picture> chose, so dark mode opens the dark screenshot.
+for (const fig of document.querySelectorAll('.drawer figure:not(:has(.play))')) {
+    const img = fig.querySelector('img');
+    const a = document.createElement('a');
+    a.className = 'shot';
+    a.href = img.getAttribute('src');
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', `Open ${img.alt} full size`);
+    const sync = () => { if (img.currentSrc) a.href = img.currentSrc; };
+    img.addEventListener('load', sync);
+    a.addEventListener('pointerenter', sync);
+    a.addEventListener('focus', sync);
+    a.append(...fig.childNodes);
+    fig.append(a);
+}
