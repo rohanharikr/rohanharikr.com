@@ -1,696 +1,466 @@
-@import "tailwindcss";
-
+/* One size, one weight, two inks. Everything else is spacing. */
 :root {
-    /* Per-tab palettes, named so the reveal can paint the incoming one */
-    --bg-work: #fff;
-    --line-work: #ccc;
-    --bg-play: #eaf2ff;
-    --line-play: #a8bfe3;
-    --bg-fun: #fff3e3;
-    --line-fun: #e3c39a;
+    --bg: #fdfdfc;
+    --ink: #111;
+    --dim: rgba(0, 0, 0, .42);
+    --rule: rgba(0, 0, 0, .13);
+    --frame: #ecebe7;
+    --focus: #1668ff;
 
-    --bg: var(--bg-work);
-    --line: var(--line-work);
-    --depth: 0;
+    --size: .875rem;
+    --lead: 1.25rem;
+    --weight: 460;
+    --track: -.0056rem;
+    --soft: cubic-bezier(.2, .6, .2, 1);
+
+    color-scheme: light dark;
 }
 
-/* Per-tab themes */
-html[data-theme="play"] {
-    --bg: var(--bg-play);
-    --line: var(--line-play);
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111110;
+        --ink: #ededeb;
+        --dim: rgba(255, 255, 255, .45);
+        --rule: rgba(255, 255, 255, .14);
+        --frame: #1c1c1a;
+        --focus: #5b95ff;
+    }
 }
 
-html[data-theme="fun"] {
-    --bg: var(--bg-fun);
-    --line: var(--line-fun);
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 html {
     background: var(--bg);
-    /* Reserved so locking the scroll during a tab reveal can't shift the page
-       sideways on platforms with classic scrollbars */
+    color: var(--ink);
     scrollbar-gutter: stable;
 }
 
-html:not(.ready) section>ol {
-    visibility: hidden;
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-optical-sizing: auto;
+    font-size: var(--size);
+    line-height: var(--lead);
+    font-weight: var(--weight);
+    letter-spacing: var(--track);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+p,
+ul,
+figure {
+    margin: 0;
+    padding: 0;
+    font: inherit;
 }
 
 a {
-    @apply underline;
-    transition: color 0.2s ease;
+    color: inherit;
+    text-decoration: none;
 }
 
-img {
-    @apply cursor-zoom-in;
-}
-
-img,
-iframe {
-    @apply rounded-md w-[calc(100%-1.5rem)] h-auto ml-6 mt-1 relative border border-[#ccc];
-}
-
-iframe {
-    @apply h-[200px] md:h-[343px];
-}
-
-/* Opacity, because the typewriter animates each letter's colour to --final and
-   would override a colour set here */
-h2 {
-    @apply text-sm opacity-65;
-}
-
-/* Colour rather than opacity: opacity makes a compositing group, and nothing
-   inside one can be more opaque than it, so a link couldn't come back up to
-   full on hover */
-p {
-    @apply text-sm;
-    color: color-mix(in srgb, currentColor 65%, transparent);
-}
-
-@media (hover: hover) {
-
-    /* not the chips, which are white on black */
-    a:hover:not(.img-links a) {
-        color: #000;
-    }
-}
-
-/* Ahead of the title wherever it sits inline. Ignored once it's positioned
-   out in the margin on wide viewports. */
-.date {
-    @apply text-xs opacity-65;
-    /* Its own line under the title while it sits inline, indented to the
-       description's pl-6. Block, so it doesn't inherit the li's leading-6
-       strut, which made the gap uneven between entries. */
-    display: block;
-    flex-basis: 100%;
-    padding-left: 1.5rem;
-}
-
-/* Inline behind the date on that one line, stacked under it in the margin */
-.place::before {
-    content: ' · ';
-}
-
-section :is(ol, ul) :is(ol, ul) {
-    @apply ml-6;
-}
-
-section li {
-    @apply relative leading-6;
-    /* named, so the last item's line stub can reach the connector whatever the
-       item's own padding is */
-    --pad: 0.5rem;
-    padding-top: var(--pad);
-}
-
-/* Vertical guide: each item draws its own segment.
-   Sits just above toggles of the same depth, below toggles one level up. */
-section li::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    border-left: 1px dotted var(--line);
-    z-index: calc(201 - var(--depth) * 2);
-    pointer-events: none;
-}
-
-/* Last item: line stops at its connector, half a line into the text */
-section li:last-child::after {
-    bottom: auto;
-    height: calc(var(--pad) + 0.75rem);
-}
-
-section li:not(:has(> ol, > ul)) {
-    @apply flex flex-wrap items-center gap-x-2;
-}
-
-/* Horizontal connector for leaf items */
-section li:not(:has(> ol, > ul, > .leaf))::before {
-    content: '';
-    @apply w-4 shrink-0;
-    border-top: 1px dotted var(--line);
-}
-
-section li:not(:has(> ol, > ul))>p {
-    @apply basis-full;
-}
-
-section li>p {
-    @apply pl-6;
-}
-
-/* An image standing in for a character, so it takes none of the screenshot
-   sizing the img rule gives everything else */
-.emoji {
-    width: auto;
-    height: 2rem;
-    margin: 0;
+button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
     border: 0;
-    border-radius: 0;
-    cursor: default;
-}
-
-
-/* An item taller than one line would centre its connector below where the
-   guide line stops, so this one hangs from the top instead */
-section li:has(> .emoji) {
-    align-items: flex-start;
-}
-
-section li:has(> .emoji)::before {
-    margin-top: 0.75rem;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-/* Full width rather than a 100vmax box-shadow: the shadow masked scrolling
-   content just as well, but its paint area ran to thousands of pixels square
-   per element, and enough of them together crash mobile Safari. */
-.toggle {
-    @apply sticky w-full whitespace-nowrap bg-(--bg);
-    /* full width for the band, but the empty half of the row isn't the button */
-    pointer-events: none;
-    top: calc(var(--depth) * 1.5rem);
-    z-index: calc(200 - var(--depth) * 2);
-}
-
-
-/* End nodes stick like the toggles above them, carrying their own connector */
-.leaf {
-    @apply sticky w-full flex items-center gap-2 whitespace-nowrap bg-(--bg);
-    top: calc(var(--depth) * 1.5rem);
-    z-index: calc(200 - var(--depth) * 2);
-}
-
-.leaf::before {
-    content: '';
-    @apply w-4 shrink-0;
-    border-top: 1px dotted var(--line);
-}
-
-/* Collapsed buttons don't stick, but stay a containing block so the date
-   hanging off them keeps the same anchor in both states */
-.toggle[aria-expanded='false'] {
-    @apply relative;
-    /* the sticky offset would otherwise shift it down by its depth */
-    top: auto;
-}
-
-/* After the icon: the connector span and the label both get order-first from
-   the button's utility classes */
-.toggle .label {
-    order: 1;
-    pointer-events: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-}
-
-
-/* One animation over both: the icon sits inside the label, so they move as a
-   single thing. The connector stays put, anchored to the tree. Sideways, so
-   the band behind it never travels over the rows above or below. */
-.toggle[aria-expanded='false'] .label {
-    animation: nudge 1.4s ease-in-out infinite;
-}
-
-@keyframes nudge {
-
-    0%,
-    55%,
-    100% {
-        transform: translateX(0);
-    }
-
-    65% {
-        transform: translateX(4px);
-    }
-
-    78% {
-        transform: translateX(-2px);
-    }
-
-    90% {
-        transform: translateX(1px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .toggle[aria-expanded='false'] .label {
-        animation: none;
-    }
-}
-
-/* Last item's line stub scrolls away when its header sticks, so the header
-   carries its own */
-li:last-child>.leaf::after,
-li:last-child>.toggle[aria-expanded='true']::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    /* Same origin and length as the li's own stub, so at rest the two coincide
-       exactly rather than drawing two dotted patterns out of phase */
-    top: calc(-1 * var(--pad));
-    height: calc(var(--pad) + 0.75rem);
-    border-left: 1px dotted var(--line);
-}
-
-
-
-/* Hidden until opened */
-.lightbox {
-    @apply fixed inset-0 z-[400] grid place-items-center bg-transparent invisible transition-colors duration-300 cursor-zoom-out;
-}
-
-.lightbox.open {
-    @apply visible;
-}
-
-/* Backdrop fades separately from the image animation */
-.lightbox.dim {
-    @apply bg-white/90;
-}
-
-/* Overrides the general img rule for the enlarged copy */
-.lightbox img {
-    @apply m-0 w-auto h-auto max-w-[90vw] max-h-[90vh] object-contain shadow-2xl cursor-zoom-out origin-top-left;
-}
-
-.toggle .label::before {
-    content: '';
-    @apply size-2.5 shrink-0;
-    background-color: rgb(157, 157, 157);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='animate-pulse' viewBox='0 0 16 16'%3E%3Cpath d='M13 0C14.6569 0 16 1.34315 16 3V13C16 14.6569 14.6569 16 13 16H3C1.34315 16 0 14.6569 0 13V3C0 1.34315 1.34315 0 3 0H13ZM7 3V7H3V9H7V13H9V9H13V7H9V3H7Z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-.toggle[aria-expanded='true'] .label::before {
-    @apply animate-none;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 0C14.6569 0 16 1.34315 16 3V13C16 14.6569 14.6569 16 13 16H3C1.34315 16 0 14.6569 0 13V3C0 1.34315 1.34315 0 3 0H13ZM3 7V9H13V7H3Z'/%3E%3C/svg%3E");
-}
-
-.typewriter {
-    --final: #000;
-    --speed: 0.025s;
-}
-
-.typewriter .letter {
-    display: inline-block;
-    white-space: pre;
-    animation: type-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--i) * var(--speed));
-}
-
-@keyframes type-in {
-    0% {
-        opacity: 0;
-        color: #ff5f5f;
-    }
-
-    15% {
-        color: #ffd35f;
-    }
-
-    20% {
-        opacity: 1;
-    }
-
-    30% {
-        color: #5fff9b;
-    }
-
-    45% {
-        color: #5fb4ff;
-    }
-
-    100% {
-        opacity: 1;
-        color: var(--final);
-    }
-}
-
-.img-wrap {
-    @apply relative ml-6 mt-1 w-auto;
-}
-
-.img-wrap img {
-    @apply m-0 w-full;
-}
-
-/* Registered, so it can be transitioned: an unregistered custom property is
-   not an animatable type */
-@property --pos {
-    syntax: '<percentage>';
-    inherits: true;
-    initial-value: 50%;
-}
-
-/* Eases back to the middle when a drag ends. Off while dragging, or the
-   divider would lag behind the pointer. */
-.img-wrap {
-    transition: --pos 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.img-wrap.dragging {
-    transition: none;
-}
-
-/* The dark twin over the light screenshot, clipped at the divider. It takes the
-   radius and sizing from the img rules already in place. */
-.compare {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    object-fit: cover;
-    clip-path: inset(0 0 0 var(--pos, 50%));
-}
-
-.divider {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--pos, 50%);
-    width: 1px;
-    background: rgb(255 255 255 / 0.75);
-    cursor: ew-resize;
-    /* or dragging it on a touch screen scrolls the page instead */
-    touch-action: none;
-}
-
-/* centred on the line itself, rather than on the 1px box it overflows, and
-   turned a quarter so the chevrons point the way it drags */
-.divider>svg {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) rotate(90deg);
-    width: 1.5rem;
-    height: 1.5rem;
-    padding: 0.1875rem;
-    border-radius: 9999px;
-    color: #333;
-    background: #fff;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
-}
-
-.divider:focus-visible>svg {
-    outline: 2px solid #000;
-    outline-offset: 2px;
-}
-
-.img-links {
-    @apply pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-wrap gap-1 p-2;
-}
-
-.img-links a {
-    @apply pointer-events-auto rounded-md bg-black px-2 py-1 text-xs text-white no-underline;
-}
-
-/* md and up: hidden until hover */
-@media (min-width: 48rem) {
-    .img-links {
-        opacity: 0;
-        transform: translateY(2px);
-        transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .img-wrap:hover .img-links,
-    .img-wrap:focus-within .img-links {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* Iframes have no natural size: full width, 16:9 */
-.img-wrap:has(> iframe) {
-    @apply w-[calc(100%-1.5rem)];
-}
-
-.img-wrap iframe {
-    @apply m-0 block w-full h-auto aspect-video;
-}
-
-/* On the items, never the panel itself: a transform on the panel shifts its
-   clip-path reveal out of step with the .sweep layer behind it. Each item
-   comes in just behind the one above, capped so a long list doesn't trail. */
-[role="tabpanel"]:not([hidden]) ol>li {
-    animation: fade-in 0.3s ease both;
-    animation-delay: calc(min(var(--n, 0), 8) * 45ms);
-}
-
-@keyframes fade-in {
-    from {
-        opacity: 0;
-        /* JS sets --slide per switch, so content enters from the side of the
-           tab that was clicked. The rise is the fallback, for first paint. */
-        transform: translate(var(--slide, 0), var(--rise, 4px));
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    [role="tabpanel"]:not([hidden]) ol>li {
-        animation: none;
-    }
-}
-
-/* Panels share one grid cell, so the outgoing one can stay put underneath
-   while the incoming one is revealed over it */
-.panels {
-    display: grid;
-}
-
-.panels>[role="tabpanel"] {
-    grid-area: 1 / 1;
-}
-
-/* The incoming background color, swept across the viewport behind the page.
-   Never hit-tested, so hover and clicks keep working mid-animation */
-.sweep {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Flat segmented control: a recessed track with the active tab raised out of
-   it. Both colors are mixed from the live theme, so the bar follows the tab. */
-.tabs {
-    /* Above the panels in both states: a panel being revealed has a clip-path,
-       which paints it as if it were z-index 0, the nav's own layer. */
-    z-index: 20;
-    background: color-mix(in srgb, var(--line) 22%, var(--bg));
-    border: 1px solid var(--line);
-}
-
-.tabs [role="tab"] {
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-@media (hover: hover) {
-    .tabs [role="tab"]:hover {
-        background: color-mix(in srgb, var(--line) 30%, var(--bg));
-    }
-}
-
-/* Each tab carries both icons; the selected one shows the filled version */
-.tabs [role="tab"] .solid,
-.tabs [role="tab"][aria-selected="true"] svg:not(.solid) {
-    display: none;
-}
-
-.tabs [role="tab"][aria-selected="true"] .solid {
-    display: block;
-}
-
-/* Last, so it also wins on hover */
-.tabs [role="tab"][aria-selected="true"] {
-    background: var(--bg);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
-}
-
-/* Play and Fun: bento grids rather than the roadmap tree. Tile sizes come from the
-   col-span / row-span utilities in the markup, so they stay out of here. */
-:is(#play, #fun)>ol {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* Rows size to their content, so a tile is exactly as tall as what's in it.
-       Tiles sharing a row still stretch to match the tallest. */
-    grid-auto-rows: auto;
-    gap: 0.75rem;
-}
-
-@media (min-width: 48rem) {
-    :is(#play, #fun)>ol {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-:is(#play, #fun) li {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    padding: 0.75rem;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: color-mix(in srgb, var(--line) 12%, var(--bg));
-}
-
-/* The tree's connectors and guide lines don't belong in a grid */
-:is(#play, #fun) li::before,
-:is(#play, #fun) li::after {
-    content: none;
-}
-
-/* Type is left alone: the title inherits the li's size and the description
-   keeps the text-sm / 65% the rest of the page gives every <p> */
-:is(#play, #fun) li>p {
-    flex: 1;
-    min-height: 0;
-    /* mt-1's worth of clearance for whatever media follows */
-    margin: 0 0 0.25rem;
     padding: 0;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-}
-
-/* On a tile with media the text is a caption: it doesn't stretch to fill, but
-   it runs as long as it needs - rows size to content, so the tile follows */
-:is(#play, #fun) li:has(iframe, img)>p {
-    flex: none;
-    -webkit-line-clamp: none;
-    line-clamp: none;
-}
-
-/* Until the player paints, the iframe is transparent - so a background on it
-   is the placeholder, and pulsing its opacity costs nothing once it's opaque */
-iframe.pending {
-    @apply animate-pulse;
-    background-color: color-mix(in srgb, var(--line) 30%, var(--bg));
-}
-
-/* A thumbnail standing in for the embed: darkened, with the YouTube mark over
-   it, and the whole thing is the link */
-.yt {
-    position: relative;
-    display: block;
-    border-radius: 0.25rem;
-    overflow: hidden;
-}
-
-.yt::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgb(0 0 0 / 0.18) url('/yt.webp') center / 3.75rem no-repeat;
-    transition: background-color 0.2s ease;
-}
-
-
-.yt img {
+    margin: 0;
+    text-align: left;
     cursor: pointer;
 }
 
-/* main.js wraps media carrying link-* attributes, so the flex item is either
-   the embed itself or that wrapper. mt-1 is the step the tree uses here. */
-:is(#play, #fun) li>iframe,
-:is(#play, #fun) li>img,
-:is(#play, #fun) li>.yt,
-:is(#play, #fun) li>.img-wrap {
-    flex: none;
-    width: 100%;
-    /* Pinned to the foot of the tile, so two tiles sharing a row line their
-       embeds and links up whatever length their captions run to. */
-    margin: auto 0 0;
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 3px;
 }
 
-/* The wrapper stacks the embed above its links instead of over them: the
-   overlay is unreadable at this size */
-:is(#play, #fun) li>.img-wrap {
+::selection {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.dim {
+    color: var(--dim);
+}
+
+/* Content fades into the top edge as it scrolls away */
+.frame {
+    max-width: 36.375rem;
+    margin: 0 auto;
+    padding: 5rem 1rem 2.5rem;
+}
+
+.frame::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 4rem;
+    z-index: 9;
+    pointer-events: none;
+    background: linear-gradient(var(--bg), transparent);
+}
+
+@media (max-width: 640px) {
+    .frame {
+        padding: 2rem 1.5rem 2.5rem;
+    }
+
+    .frame::before {
+        height: 2rem;
+    }
+}
+
+/* Header: name on the left, Lisbon's clock on the right, a hairline under both */
+.head {
+    position: relative;
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-:is(#play, #fun) li :is(iframe, img) {
+.rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -.6875rem;
+    height: 1px;
+    background: var(--rule);
+}
+
+.clock {
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.intro {
+    padding-top: 2.5rem;
+}
+
+.intro p {
+    text-wrap: pretty;
+}
+
+.intro p + p {
+    padding-top: .75rem;
+}
+
+/* Groups: label in a narrow column, rows beside it */
+.groups {
+    padding-top: 2.5rem;
+}
+
+.groups section {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+}
+
+.groups section + section {
+    padding-top: 1.5rem;
+}
+
+.groups h2 {
+    padding-top: .1875rem;
+    color: var(--dim);
+}
+
+.groups ul {
+    list-style: none;
+    margin: 0 -.375rem;
+}
+
+@media (max-width: 520px) {
+    .groups section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .groups h2 {
+        padding-bottom: .25rem;
+    }
+}
+
+/* A row */
+.line {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    column-gap: 1rem;
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border: 0;
-    border-radius: 0.25rem;
 }
 
-:is(#play, #fun) li :is(.img-wrap, .yt)>:is(iframe, img) {
+.line > a,
+.line > .plain,
+button.line > span:first-child {
+    display: inline-block;
+    padding: .1875rem .375rem;
+    border-radius: 3px;
+}
+
+/* The whole row is the hit area, not just the words */
+.line > a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.comma,
+.note,
+.when {
+    color: var(--dim);
+    transition: color .14s ease;
+}
+
+.when {
     flex: none;
-    margin: 0;
+    padding: .1875rem .375rem 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
-/* In flow under the embed, and always visible - no hover reveal */
-:is(#play, #fun) li .img-links {
-    position: static;
-    margin-top: 0.25rem;
-    padding: 0;
+@media (hover: hover) {
+
+    button.line:hover :is(.comma, .note, .when),
+    .line:has(> a:hover) :is(.comma, .note, .when) {
+        color: var(--ink);
+    }
+}
+
+button.line[aria-expanded="true"] :is(.comma, .note, .when) {
+    color: var(--ink);
+}
+
+/* Open/close mark: a plus that turns into a minus */
+.plus {
+    position: relative;
+    width: 1.375rem;
+    height: var(--lead);
+}
+
+.plus::before,
+.plus::after {
+    content: "";
+    position: absolute;
+    top: calc(50% + .09rem);
+    left: .375rem;
+    width: .5625rem;
+    height: 1px;
+    background: currentColor;
+    transition: transform .3s var(--soft);
+}
+
+.plus::after {
+    transform: rotate(90deg);
+}
+
+[aria-expanded="true"] .plus::after {
+    transform: rotate(0);
+}
+
+/* What the job was, under its row */
+.blurb {
+    padding: .25rem .375rem .375rem;
+    color: var(--dim);
+    text-wrap: pretty;
+}
+
+/* Things made at a job hang off it with a little elbow */
+.groups ul.made {
+    margin: 0;
+    padding-left: 1rem;
+}
+
+.made > li {
+    position: relative;
+}
+
+.made > li::before {
+    content: "";
+    position: absolute;
+    top: .25rem;
+    left: calc(-.625rem + 1px);
+    width: .375rem;
+    height: .625rem;
+    border: solid var(--rule);
+    border-width: 0 0 1px 1px;
+    transition: border-color .14s ease;
+}
+
+.made > li:has(> .line:hover)::before,
+.made > li:has(> .line[aria-expanded="true"])::before {
+    border-color: var(--ink);
+}
+
+/* Drawer: grid rows from 0fr to 1fr, so the height animates without measuring */
+.drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows .42s cubic-bezier(.3, 0, .1, 1), visibility 0s .42s;
+}
+
+.drawer > div {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 .375rem;
+}
+
+.drawer[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .62s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
+
+.drawer > div > * {
+    opacity: 0;
+    transform: translateY(-.25rem);
+    transition: opacity .14s ease, transform .14s ease;
+}
+
+.drawer[data-open] > div > * {
     opacity: 1;
     transform: none;
+    transition:
+        opacity .5s ease calc(.1s + var(--n, 0) * 50ms),
+        transform .5s var(--soft) calc(.1s + var(--n, 0) * 50ms);
 }
 
-/* Education entries have no description, so they reserve some of the space one
-   would have taken. Scoped to that list: items elsewhere without a description
-   should keep the same rhythm as their siblings. */
-#work>ol:last-child>li:not(:has(> p, > ol, > ul)) {
-    padding-bottom: 1.5rem;
+.drawer p {
+    padding-top: .5rem;
+    text-wrap: pretty;
 }
 
-/* A little more air between roles than between the items within one. Padding
-   rather than margin: the guide line is drawn inside the item's box, so a
-   margin would leave a break in it. */
-#work>ol:first-child>li+li {
-    --pad: 1.5rem;
+/* Screenshots: a quiet frame with a hairline drawn over the image's edge */
+.drawer figure {
+    position: relative;
+    margin-top: .625rem;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--frame);
+    aspect-ratio: 16 / 9;
 }
 
-/* Dates hang in the margin outside the column, leaving the tree where it is.
-   Only once the viewport is wide enough to have margin to spare. */
-@media (min-width: 64rem) {
-    #work .date {
-        position: absolute;
-        right: calc(100% + 1rem);
-        text-align: right;
-        white-space: nowrap;
-    }
+.drawer figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--rule);
+    pointer-events: none;
+}
 
-    /* Anchored to the li, which is always relative - and, unlike the toggle,
-       never clips its subtree. pt-2 plus half the difference between the li's
-       leading-6 and text-xs's line box puts it on the title's baseline. */
-    .place {
-        display: block;
-    }
+.drawer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
-    .place::before {
-        content: none;
-    }
+/* Video posters get a play mark */
+.play {
+    position: relative;
+    display: block;
+    height: 100%;
+}
 
-    #work li>.date {
-        /* the item's own padding, plus half the difference between the li's
-           leading-6 and text-xs's line box, puts it on the title's baseline */
-        top: calc(var(--pad) + 0.25rem);
-        padding-left: 0;
-        /* over the toggles' full-bleed bands, which top out at 201 */
-        z-index: 210;
+.play::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 3rem;
+    height: 3rem;
+    margin: -1.5rem 0 0 -1.5rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8.5 5.5v13l10.5-6.5z'/%3E%3C/svg%3E") center / 1.25rem no-repeat;
+    backdrop-filter: blur(6px);
+    transition: transform .2s var(--soft);
+}
+
+.play:hover::before {
+    transform: scale(1.08);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    padding: .5rem 0 .75rem;
+}
+
+.links a {
+    color: var(--dim);
+    transition: color .14s ease;
+}
+
+.links a:hover {
+    color: var(--ink);
+}
+
+/* Footer */
+.foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--dim);
+}
+
+.foot a {
+    transition: color .14s ease;
+}
+
+.foot a:hover {
+    color: var(--ink);
+}
+
+.yoda {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -.2rem;
+    margin-left: .125rem;
+    transition: transform .6s var(--soft);
+}
+
+.foot span:hover .yoda {
+    transform: rotate(360deg);
+}
+
+/* Entry: each block fades in a beat after the one before */
+@keyframes in {
+    from {
+        opacity: 0;
+        transform: translateY(.25rem);
+    }
+}
+
+[data-in] {
+    animation: in 1.1s var(--soft) both;
+    animation-delay: calc(var(--i, 0) * 60ms + 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
