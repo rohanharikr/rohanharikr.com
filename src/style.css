@@ -503,32 +503,36 @@ button.line[aria-expanded="true"] .plus {
     mix-blend-mode: screen;
 }
 
-/* Paper grain: a fixed, faint noise over everything, darkening paper by day and
-   lifting it a touch by night, so it takes on the sky's tint either way */
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 11;
-    pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: .35;
-    mix-blend-mode: multiply;
-}
-
-@media (prefers-color-scheme: dark) {
-    body::after {
-        mix-blend-mode: screen;
-        opacity: .1;
+@media (max-width: 640px) {
+    .sky {
+        display: none;
     }
 }
 
-[data-daylight="light"] body::after {
-    mix-blend-mode: multiply;
-    opacity: .35;
-}
+/* Paper grain: part of the page's own background, so it scrolls with the
+   content and stays off the text and screenshots. Darkens the paper by day,
+   lifts it a touch by night; the sky glow above tints it. Not on phone-sized
+   screens, where daylight is off too. */
+@media (min-width: 641px) {
+    html {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .56 -.19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-blend-mode: multiply;
+    }
 
-[data-daylight="dark"] body::after {
-    mix-blend-mode: screen;
-    opacity: .1;
+    @media (prefers-color-scheme: dark) {
+        html {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .16 -.055'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-blend-mode: screen;
+        }
+    }
+
+    html[data-daylight="light"] {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .56 -.19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-blend-mode: multiply;
+    }
+
+    html[data-daylight="dark"] {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .16 -.055'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-blend-mode: screen;
+    }
 }

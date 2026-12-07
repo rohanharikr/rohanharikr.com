@@ -1,14 +1,19 @@
 // The page follows the sun where the visitor is: morning, day, golden hour,
 // dusk and night, changing in steps too small to see rather than flipping
 // between light and dark. (No CSS transitions on the colours: they restart the
-// page's own hover fades on every step and make dim text flicker.) Loaded as a plain blocking script in <head>, so the first
-// paint is already in the right colours.
+// page's own hover fades on every step and make dim text flicker.) Loaded as a
+// plain blocking script in <head>, so the first paint is already right.
 //
 // Where: only what the browser itself knows. Its location if the visitor has
 // already granted it to this site (never asked for), otherwise a city for its
 // time zone, otherwise a guess from the UTC offset.
+//
+// Not on phone-sized screens (640px and under, the page's own breakpoint):
+// there the page keeps the system's light or dark. Tablets and up get daylight.
 (() => {
     const root = document.documentElement;
+    const narrow = matchMedia('(max-width: 640px)');
+    const VARS = ['--bg', '--ink', '--dim', '--rule', '--elbow', '--frame', '--focus', '--glow', '--sun-x', '--sun-y'];
 
     // ---- where ---------------------------------------------------------------
 
@@ -123,7 +128,18 @@
 
     let dark = null;
 
+    // back to the stylesheet's own light and dark
+    function clear() {
+        VARS.forEach(k => root.style.removeProperty(k));
+        root.style.colorScheme = '';
+        delete root.dataset.daylight;
+        dark = null;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = m.dataset.content ?? m.content; });
+        document.querySelectorAll('source[data-dark]').forEach(src => { src.media = '(prefers-color-scheme: dark)'; });
+    }
+
     function paint() {
+        if (narrow.matches) { if (root.dataset.daylight) clear(); return; }
         const s = sun(new Date());
         const { paper, glow, strength } = along(s.morning ? MORNING : EVENING, s.alt);
         const isDark = contrast(paper, INK_LIGHT) > contrast(paper, INK_DARK);
@@ -144,7 +160,10 @@
         // high sun shines from above; a low one from the side, lower down
         set('--sun-y', `${(20 - (Math.min(50, Math.max(-10, s.alt)) / 50) * 55).toFixed(1)}%`);
         root.style.colorScheme = isDark ? 'dark' : 'light';
-        document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = css(paper); });
+        document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+            m.dataset.content ??= m.content; // the original, for clear()
+            m.content = css(paper);
+        });
 
         if (isDark !== dark) {
             dark = isDark;
@@ -155,6 +174,7 @@
 
     // screenshots switch to their dark versions once the page itself is dark
     function pictures() {
+        if (dark === null) return;
         document.querySelectorAll('source[media*="prefers-color-scheme"], source[data-dark]').forEach(src => {
             src.dataset.dark = '';
             src.media = dark ? 'all' : 'not all';
@@ -172,6 +192,7 @@
     });
     // the sun moves about 0.02° in 5 s, far below what shows
     setInterval(paint, 5000);
+    narrow.addEventListener('change', paint);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
 
     function usePosition(pos) {
