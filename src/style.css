@@ -487,3 +487,18 @@ button.line[aria-expanded="true"] .plus {
         transition: none !important;
     }
 }
+
+/* Light from the sun's side of the sky, laid over the page: it tints the paper
+   by day without greying the ink, and lifts the dark a little at dusk */
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: radial-gradient(100% 90% at var(--sun-x) var(--sun-y), var(--glow), transparent 74%);
+    mix-blend-mode: multiply;
+}
+
+[data-daylight="dark"] .sky {
+    mix-blend-mode: screen;
+}
