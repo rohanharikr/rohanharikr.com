@@ -7,12 +7,8 @@
 // Where: only what the browser itself knows. Its location if the visitor has
 // already granted it to this site (never asked for), otherwise a city for its
 // time zone, otherwise a guess from the UTC offset.
-//
-// To preview: ?time=19:40 starts the clock there, ?speed=720 runs it 720× fast
-// (a day in two minutes), ?lat=…&lon=… moves you.
 (() => {
     const root = document.documentElement;
-    const params = new URLSearchParams(location.search);
 
     // ---- where ---------------------------------------------------------------
 
@@ -50,32 +46,17 @@
     function guessPlace() {
         if (CITIES[browserZone]) {
             const [lat, lon] = CITIES[browserZone];
-            return { lat, lon, tz: browserZone, source: `time zone (${browserZone})` };
+            return { lat, lon };
         }
         // standard time offset → longitude; summer time in January → south
         const y = new Date().getFullYear();
         const jan = new Date(y, 0, 1).getTimezoneOffset();
         const jul = new Date(y, 6, 1).getTimezoneOffset();
         const south = jan < jul || /^(Australia|Antarctica)\//.test(browserZone);
-        return { lat: south ? -30 : 40, lon: (-Math.max(jan, jul) / 60) * 15, tz: browserZone || null, source: 'UTC offset (rough)' };
+        return { lat: south ? -30 : 40, lon: (-Math.max(jan, jul) / 60) * 15 };
     }
 
     let place = guessPlace();
-    if (params.has('lat') || params.has('lon')) {
-        place = { ...place, source: 'URL' };
-        if (params.has('lat')) place.lat = Number(params.get('lat'));
-        if (params.has('lon')) place.lon = Number(params.get('lon'));
-    }
-
-    // ---- when ----------------------------------------------------------------
-
-    let speed = Number(params.get('speed')) || 1;
-    let base = Date.now();
-    let anchor = Date.now();
-    const now = () => new Date(base + (Date.now() - anchor) * speed);
-    const setClock = ms => { base = ms; anchor = Date.now(); };
-    const at = params.get('time')?.match(/^(\d{1,2}):(\d{2})$/);
-    if (at) setClock(new Date().setHours(+at[1], +at[2], 0, 0));
 
     // ---- the sun (good to a fraction of a degree) ------------------------------
 
@@ -143,7 +124,7 @@
     let dark = null;
 
     function paint() {
-        const s = sun(now());
+        const s = sun(new Date());
         const { paper, glow, strength } = along(s.morning ? MORNING : EVENING, s.alt);
         const isDark = contrast(paper, INK_LIGHT) > contrast(paper, INK_DARK);
         const ink = mix(isDark ? INK_LIGHT : INK_DARK, paper, 0.04);
@@ -180,14 +161,6 @@
         });
     }
 
-    let timer = 0;
-    function schedule() {
-        // real time: the sun moves about 0.02° in 5 s, far below what shows
-        const step = speed > 1 ? 200 : 5000;
-        clearInterval(timer);
-        timer = setInterval(paint, step);
-    }
-
     paint();
     root.classList.add('daylight');
     document.addEventListener('DOMContentLoaded', () => {
@@ -197,18 +170,17 @@
         sky.setAttribute('aria-hidden', 'true');
         document.body.prepend(sky);
     });
-    schedule();
+    // the sun moves about 0.02° in 5 s, far below what shows
+    setInterval(paint, 5000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
 
     function usePosition(pos) {
-        place = { lat: pos.coords.latitude, lon: pos.coords.longitude, tz: browserZone, source: 'browser location' };
+        place = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         paint();
     }
 
     // a precise place, only if the visitor has already said yes to this site
-    if (!params.has('lat') && !params.has('lon')) {
-        navigator.permissions?.query({ name: 'geolocation' }).then(p => {
-            if (p.state === 'granted') navigator.geolocation.getCurrentPosition(usePosition);
-        }).catch(() => {});
-    }
+    navigator.permissions?.query({ name: 'geolocation' }).then(p => {
+        if (p.state === 'granted') navigator.geolocation.getCurrentPosition(usePosition);
+    }).catch(() => {});
 })();
